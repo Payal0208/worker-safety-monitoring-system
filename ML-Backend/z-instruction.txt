@@ -1,0 +1,15 @@
+YOLOv8 (Ultralytics)
+
+first training instance: construction-PPE dataset
+(helmet, vest, boots, goggles,)
+
+SH17 dataset
+(face mask, shoes)
+
+PPE-Dataset by Siabar: https://universe.roboflow.com/siabar/ppe-dataset-for-workplace-safety/dataset/2https://universe.roboflow.com/siabar/ppe-dataset-for-workplace-safety/dataset/2
+(1613 instances)
+
+roboflow invitation link: https://app.roboflow.com/join/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ3b3Jrc3BhY2VJZCI6Ikk1RFpXanJxd2tWdGdsNnFsY1RjbWZBSkZVTzIiLCJyb2xlIjoib3duZXIiLCJpbnZpdGVyIjoidGVtcG1haWxmb3J5b3V1QGdtYWlsLmNvbSIsImlhdCI6MTc1OTk5MDI1M30.9joA6g7ohGXd9Sn1yig6fI7_1mgUjrPrAecGO2uLCco
+
+VOC2028 have to converted to YOLOv8 format
+Another folder with 8099 images but they are in 17 different classes (14 GB)

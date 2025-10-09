@@ -1,0 +1,44 @@
+.training-modules {
+  padding: 20px 0;
+}
+
+.training-modules .card {
+  border: none;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.training-modules .card:hover {
+  transform: translateY(-5px);
+}
+
+.training-modules .progress {
+  height: 10px;
+}
+
+.training-modules .progress-bar {
+  background-color: #4ca1af;
+}
+
+.training-modules .modal-content {
+  border-radius: 10px;
+}
+
+.training-modules .modal-header {
+  background: linear-gradient(135deg, #2c3e50 0%, #4ca1af 100%);
+  color: white;
+  border-bottom: none;
+}
+
+.training-modules .modal-title {
+  font-weight: 600;
+}
+
+.training-modules h1 {
+  color: #2c3e50;
+  font-weight: 700;
+}
+
+.training-modules .text-muted {
+  color: #6c757d !important;
+}

@@ -1,0 +1,3 @@
+SH17 Dataset for PPE Detection: https://www.kaggle.com/datasets/mugheesahmad/sh17-dataset-for-ppe-detection
+
+Hardhat: https://drive.usercontent.google.com/download?id=1qWm7rrwvjAWs1slymbrLaCf7Q-wnGLEX&export=download&authuser=0

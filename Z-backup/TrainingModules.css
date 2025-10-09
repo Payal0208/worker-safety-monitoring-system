@@ -1,0 +1,223 @@
+.training-modules {
+  padding: 20px 0;
+}
+
+.training-modules .card {
+  border: none;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.training-modules .card:hover {
+  transform: translateY(-5px);
+}
+
+.training-modules .progress {
+  height: 10px;
+}
+
+.training-modules .progress-bar {
+  background-color: #4ca1af;
+}
+
+.training-modules .modal-content {
+  border-radius: 10px;
+}
+
+.training-modules .modal-header {
+  background: linear-gradient(135deg, #2c3e50 0%, #4ca1af 100%);
+  color: white;
+  border-bottom: none;
+}
+
+.training-modules .modal-title {
+  font-weight: 600;
+}
+
+.training-modules h1 {
+  color: #2c3e50;
+  font-weight: 700;
+}
+
+.training-modules .text-muted {
+  color: #6c757d !important;
+}
+
+/* Analysis Results Styles */
+.analysis-loading {
+  text-align: center;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  margin: 20px 0;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #007bff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 10px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.analysis-results {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 20px 0;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.analysis-results h4 {
+  color: #2c3e50;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #007bff;
+  padding-bottom: 8px;
+}
+
+.results-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.result-stat {
+  background: #f8f9fa;
+  padding: 10px;
+  border-radius: 6px;
+  border-left: 4px solid #007bff;
+}
+
+.frame-analysis {
+  margin-top: 20px;
+}
+
+.frame-analysis h5 {
+  color: #495057;
+  margin-bottom: 15px;
+}
+
+.frame-result {
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  padding: 15px;
+  margin-bottom: 15px;
+}
+
+.frame-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.risk-score {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.9em;
+  font-weight: bold;
+}
+
+.risk-score.high {
+  background: #dc3545;
+  color: white;
+}
+
+.risk-score.low {
+  background: #28a745;
+  color: white;
+}
+
+.missing-ppe {
+  color: #dc3545;
+  font-weight: 500;
+}
+
+.analysis-error {
+  background: #f8d7da;
+  color: #721c24;
+  padding: 15px;
+  border-radius: 6px;
+  border: 1px solid #f5c6cb;
+  margin: 20px 0;
+}
+
+/* Video Modal Layout Improvements */
+.video-modal-expanded {
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow: hidden;
+}
+
+.video-content-wrapper {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  max-height: calc(90vh - 120px);
+  overflow: hidden;
+}
+
+.video-player-section {
+  flex: 1;
+  min-width: 0;
+}
+
+.video-description {
+  margin-top: 15px;
+  padding: 10px;
+  background: #f8f9fa;
+  border-radius: 6px;
+  font-size: 0.9em;
+  color: #495057;
+}
+
+.analysis-panel {
+  flex: 1;
+  min-width: 0;
+  max-height: 100%;
+  overflow-y: auto;
+  padding-left: 20px;
+  border-left: 1px solid #dee2e6;
+}
+
+/* Make frame results scrollable */
+.frame-analysis {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 1200px) {
+  .video-content-wrapper {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .analysis-panel {
+    border-left: none;
+    border-top: 1px solid #dee2e6;
+    padding-left: 0;
+    padding-top: 15px;
+    max-height: 300px;
+  }
+}
+
+/* Improved video modal sizing */
+.video-modal {
+  padding: 20px;
+}
+
+.video-modal .modal-content {
+  width: 95%;
+  max-width: 1400px;
+}

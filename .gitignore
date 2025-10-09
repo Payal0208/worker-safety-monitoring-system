@@ -1,0 +1,13 @@
+node_modules/
+
+.env
+frontend/.env
+backend/.env
+
+# ML-Backend specific ignores
+ML-Backend/venv/
+ML-Backend/Dataset/
+ML-Backend/dataset\ 6000/
+
+*.log
+.DS_Store
