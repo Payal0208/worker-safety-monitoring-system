@@ -13,3 +13,37 @@ roboflow invitation link: https://app.roboflow.com/join/eyJhbGciOiJIUzI1NiIsInR5
 
 VOC2028 have to converted to YOLOv8 format
 Another folder with 8099 images but they are in 17 different classes (14 GB)
+
+
+train: Scanning P:\safety-monitoring main\ML-Backend\Dataset\processed\train\labels... 7761 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 7761/7761 540.9it/s 14.3s
+train: New cache created: P:\safety-monitoring main\ML-Backend\Dataset\processed\train\labels.cache
+
+val: Scanning P:\safety-monitoring main\ML-Backend\Dataset\processed\val\labels... 1546 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 1546/1546 299.8it/s 5.2s     
+val: New cache created: P:\safety-monitoring main\ML-Backend\Dataset\processed\val\labels.cache
+
+Plotting labels to P:\safety-monitoring main\ML-Backend\runs\detect\ppe_training_gpu\labels.jpg... 
+optimizer: 'optimizer=auto' found, ignoring 'lr0=0.001' and 'momentum=0.937' and determining best 'optimizer', 'lr0' and 'momentum' automatically... 
+optimizer: AdamW(lr=0.000476, momentum=0.9) with parameter groups 57 weight(decay=0.0), 64 weight(decay=0.0005), 63 bias(decay=0.0)
+Image sizes 640 train, 640 val
+Using 8 dataloader workers
+Logging results to P:\safety-monitoring main\ML-Backend\runs\detect\ppe_training_gpu
+Starting training for 50 epochs...
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+       1/50       3.4G      1.365      2.984      1.382        225        640: 47% ━━━━━╸────── 226/486 2.4it/s 1:50<1:48
+
+       3.4G --> GPU memory 3.4 GB
+       1.365 --> current reported bounding-box
+       2.984 --> current classification loss
+       1.382 --> Distribution Focal Loss
+       225 --> ground-truth boxes (current mini-batch)
+       640 --> image size (640×640)
+       47% --> progress
+       226/486 --> current iteration (batch) number 226 out of total 486 batches in this epoch
+       2.4it/s --> processing speed: 2.4 iterations per second
+       1:50<1:48 --> elapsed_time < remaining_time (1 minute 50 seconds : 1 minute 48 seconds)
+
+        Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+      21/50      2.89G      1.058      0.845       1.15          7        640: 100% ━━━━━━━━━━━━ 486/486 1.8it/s 4:31
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 49/49 1.4it/s 35.4s
+                   all       1546      14297      0.679      0.536      0.573       0.36
