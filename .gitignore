@@ -4,6 +4,9 @@ node_modules/
 frontend/.env
 backend/.env
 
+# Ignore root Python virtual environment
+/venv/
+
 # ML-Backend specific ignores
 ML-Backend/venv/
 ML-Backend/Dataset/
