@@ -41,10 +41,30 @@ const Dashboard = () => {
   ];
 
   const quickActions = [
-    { label: "Generate Safety Report", icon: "📊", action: () => alert("Report generated!") },
-    { label: "Schedule Safety Audit", icon: "📅", action: () => alert("Audit scheduled!") },
-    { label: "Emergency Protocol", icon: "🚨", action: () => alert("Protocol activated!") },
-    { label: "Team Safety Score", icon: "⭐", action: () => alert("Scores displayed!") }
+    { 
+      label: "Generate Safety Report", 
+      icon: "📊", 
+      path: "/safety-report",
+      description: "Generate comprehensive safety reports with AI analysis"
+    },
+    { 
+      label: "Schedule Safety Audit", 
+      icon: "📅", 
+      path: "/safety-audit",
+      description: "Schedule and manage safety audits for your team"
+    },
+    { 
+      label: "Emergency Protocol", 
+      icon: "🚨", 
+      path: "/emergency-protocol",
+      description: "Access and manage emergency protocols and procedures"
+    },
+    { 
+      label: "Team Safety Score", 
+      icon: "⭐", 
+      path: "/safety-score",
+      description: "View and analyze team safety performance metrics"
+    }
   ];
 
   const styles = {
@@ -81,7 +101,8 @@ const Dashboard = () => {
       cursor: 'pointer',
       textAlign: 'center',
       padding: '1rem',
-      background: 'linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%)'
+      background: 'linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%)',
+      height: '100%'
     }
   };
 
@@ -117,7 +138,7 @@ const Dashboard = () => {
                 <Col md={3} key={index}>
                   <Card 
                     style={styles.quickActionCard}
-                    onClick={action.action}
+                    onClick={() => navigate(action.path)}
                     onMouseEnter={(e) => {
                       e.currentTarget.style.transform = 'translateY(-5px)';
                       e.currentTarget.style.boxShadow = '0 8px 20px rgba(0, 0, 0, 0.15)';
@@ -130,6 +151,9 @@ const Dashboard = () => {
                     <Card.Body>
                       <div style={{ fontSize: '2.5rem', marginBottom: '1rem' }}>{action.icon}</div>
                       <h6 style={{ fontWeight: '600', color: '#2c3e50' }}>{action.label}</h6>
+                      <p style={{ fontSize: '0.8rem', color: '#6c757d', marginBottom: '0' }}>
+                        {action.description}
+                      </p>
                     </Card.Body>
                   </Card>
                 </Col>
@@ -168,6 +192,7 @@ const Dashboard = () => {
                       variant="primary" 
                       size="lg" 
                       style={{ borderRadius: '25px', padding: '0.5rem 2rem' }}
+                      onClick={() => navigate(feature.path)}
                     >
                       Explore Feature
                     </Button>
