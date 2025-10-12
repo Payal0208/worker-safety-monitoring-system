@@ -75,7 +75,7 @@ const Navigation = () => {
       >
         <Container>
           <Navbar.Brand href="/" style={styles.brand}>
-            ⛑️ Workplace Safety
+            Workplace Safety
           </Navbar.Brand>
           <Navbar.Toggle aria-controls="basic-navbar-nav" />
           <Navbar.Collapse id="basic-navbar-nav">

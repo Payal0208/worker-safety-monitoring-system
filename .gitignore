@@ -3,6 +3,7 @@ node_modules/
 .env
 frontend/.env
 backend/.env
+Model/.env
 
 # Ignore root Python virtual environment
 /venv/
@@ -11,6 +12,9 @@ backend/.env
 ML-Backend/venv/
 ML-Backend/Dataset/
 ML-Backend/dataset\ 6000/
+
+# Model specific ignores
+Model/ubuntu/
 
 *.log
 .DS_Store

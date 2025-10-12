@@ -45,7 +45,7 @@ const AccidentPredictions = () => {
         threshold
       };
 
-      const response = await fetch('http://localhost:3000/api/send-accident-alert', {
+      const response = await fetch('http://localhost:5001/api/send-accident-alert', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -71,75 +71,64 @@ const AccidentPredictions = () => {
     }
   };
 
-  // Send Mock Email with Sample Data
+  // Send Real Accident Alert with Analysis Data
+  const sendRealAccidentAlert = async () => {
+    if (!emailEnabled || !emailRecipient) {
+      console.log('Email alerts disabled or no recipient set');
+      return;
+    }
+
+    if (!results || !results.results) {
+      showError('No analysis results available. Please analyze a video first.');
+      return;
+    }
+
+    try {
+      // Filter high-risk areas from real analysis results
+      const accidentAreas = results.results.filter(result => 
+        parseFloat(result.riskScore || result.accident_risk_score || 0) >= threshold
+      );
+
+      if (accidentAreas.length > 0) {
+        const emailResponse = await sendEmailAlert(accidentAreas, 'analyzed_accident_risk_video');
+        setEmailResult({
+          ...emailResponse,
+          message: emailResponse.message + ' (Real analysis data)'
+        });
+        console.log('Real accident alert email sent successfully');
+      } else {
+        showError('No high-risk accident areas found in the analysis.');
+      }
+    } catch (error) {
+      console.error('Real accident email failed:', error);
+      setEmailResult({
+        success: false,
+        message: `Failed to send real accident alert: ${error.message}`
+      });
+    }
+  };
+
+  // Send Mock Email with Sample Data (Disabled - Use Real Data Only)
   const sendMockEmail = async () => {
+    // Check if we have real analysis results first
+    if (results && results.results && results.results.length > 0) {
+      const highRiskAreas = results.results.filter(result => 
+        parseFloat(result.riskScore || result.accident_risk_score || 0) >= threshold
+      );
+      if (highRiskAreas.length > 0) {
+        showError('Real analysis data is available! Please use "Send Real Alert" instead of mock data.');
+        return;
+      }
+    }
+
     if (!emailEnabled || !emailRecipient) {
       showError('Please enable email alerts and set recipient email first');
       return;
     }
 
-    setIsLoading(true);
-    hideError();
-
-    try {
-      // Create mock accident data
-      const mockAccidentAreas = [
-        {
-          type: 'frame',
-          timestamp: '15.3',
-          riskScore: '85.4',
-          accident_risk_score: 85.4,
-          reasons: [
-            'Critical safety violation detected',
-            'Worker not wearing hard hat in construction zone',
-            'Equipment malfunction detected',
-            'Worker in restricted danger zone',
-            'Missing safety barriers around heavy machinery'
-          ],
-          risk_factors: [
-            'Critical safety violation detected',
-            'Worker not wearing hard hat in construction zone', 
-            'Equipment malfunction detected',
-            'Worker in restricted danger zone',
-            'Missing safety barriers around heavy machinery'
-          ],
-          confidence: '0.92'
-        },
-        {
-          type: 'frame',
-          timestamp: '22.7',
-          riskScore: '67.8',
-          accident_risk_score: 67.8,
-          reasons: [
-            'Improper lifting technique observed',
-            'Missing safety vest in high-traffic area',
-            'Unsecured tools on elevated surface'
-          ],
-          risk_factors: [
-            'Improper lifting technique observed',
-            'Missing safety vest in high-traffic area', 
-            'Unsecured tools on elevated surface'
-          ],
-          confidence: '0.87'
-        }
-      ];
-
-      const emailResponse = await sendEmailAlert(mockAccidentAreas, 'Mock_Safety_Analysis_Test.mp4');
-      setEmailResult({
-        ...emailResponse,
-        message: emailResponse.message + ' (Test email with mock data)'
-      });
-
-      console.log('Mock email sent successfully');
-    } catch (error) {
-      console.error('❌ Mock email failed:', error);
-      setEmailResult({
-        success: false,
-        message: `Failed to send test email: ${error.message}`
-      });
-    } finally {
-      setIsLoading(false);
-    }
+    // Show message to upload video instead of sending mock data
+    showError('Please upload a video or put camera IP address to get real accident risk analysis data before sending alerts');
+    return;
   };
 
   // Accident Detection Analysis
@@ -159,7 +148,7 @@ const AccidentPredictions = () => {
     formData.append('threshold', threshold);
 
     try {
-      const response = await fetch('http://localhost:3000/api/analyze-accident-risk', {
+      const response = await fetch('http://localhost:5001/api/analyze-accident-risk', {
         method: 'POST',
         body: formData
       });
@@ -580,7 +569,7 @@ const AccidentPredictions = () => {
         {/* Hero Section */}
         <div style={styles.hero}>
           <div style={styles.heroPattern}></div>
-          <h1 style={styles.title}>🛡️ Accident Risk Detection</h1>
+          <h1 style={styles.title}>Accident Risk Detection</h1>
           <p style={styles.subtitle}>
             AI-powered safety analysis system for workplace accident prevention
           </p>
@@ -615,14 +604,14 @@ const AccidentPredictions = () => {
               onClick={analyzeAccidentRisk}
               className="btn"
             >
-              🔍 Analyze Safety Risk
+              Analyze Safety Risk
             </button>
           </div>
 
           {/* Configuration Section */}
           <div style={styles.card} className="card">
             <h2 style={styles.sectionTitle}>
-              ⚙️ Configuration
+              Configuration
             </h2>
             <div style={styles.configGrid}>
               <div style={styles.configItem}>
@@ -661,24 +650,66 @@ const AccidentPredictions = () => {
               )}
             </div>
             
-            {/* Email Testing Section */}
+            {/* Accident Alert System */}
             {emailEnabled && (
               <div style={styles.emailTest}>
                 <h3 style={{ ...styles.sectionTitle, fontSize: '1.4rem', marginBottom: '15px' }}>
-                  ✉️ Email Testing
+                  Accident Alert System
                 </h3>
-                <div style={{ display: 'flex', gap: '15px', alignItems: 'center', flexWrap: 'wrap' }}>
-                  <button 
-                    style={styles.btnPurple}
-                    onClick={sendMockEmail}
-                    disabled={isLoading}
-                    className="btn"
-                  >
-                    📧 Send Test Alert
-                  </button>
-                  <span style={{ fontSize: '14px', color: '#64748b' }}>
-                    Test email functionality with sample data
-                  </span>
+                <div style={{ display: 'flex', gap: '15px', alignItems: 'center', flexWrap: 'wrap', marginBottom: '10px' }}>
+                  {results && results.results && results.results.length > 0 ? (
+                    (() => {
+                      const highRiskAreas = results.results.filter(result => 
+                        parseFloat(result.riskScore || result.accident_risk_score || 0) >= threshold
+                      );
+                      return highRiskAreas.length > 0 ? (
+                        <>
+                          <button 
+                            style={{...styles.btnPurple, backgroundColor: '#dc3545'}}
+                            onClick={sendRealAccidentAlert}
+                            disabled={isLoading}
+                            className="btn"
+                          >
+                            � Send Real Accident Alert
+                          </button>
+                          <span style={{ fontSize: '14px', color: '#dc3545', fontWeight: 'bold' }}>
+                            {highRiskAreas.length} high-risk area(s) detected (≥{threshold}% risk) - Click to send alert
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <button 
+                            style={{...styles.btnPurple, backgroundColor: '#28a745'}}
+                            disabled={true}
+                            className="btn"
+                          >
+                            No High-Risk Areas Detected
+                          </button>
+                          <span style={{ fontSize: '14px', color: '#28a745' }}>
+                            All analyzed areas are below {threshold}% risk threshold
+                          </span>
+                        </>
+                      );
+                    })()
+                  ) : (
+                    <>
+                      <button 
+                        style={{...styles.btnPurple, backgroundColor: '#6c757d'}}
+                        onClick={sendMockEmail}
+                        disabled={true}
+                        className="btn"
+                      >
+                        No Analysis Data Available
+                      </button>
+                      <span style={{ fontSize: '14px', color: '#6c757d' }}>
+                        Please upload video or put camera IP address to get real accident risk analysis data
+                      </span>
+                    </>
+                  )}
+                </div>
+                <div style={{ fontSize: '12px', color: '#495057', fontStyle: 'italic' }}>
+                  Note: Emails are sent automatically when high-risk accident areas are detected during analysis. 
+                  Use the manual button above to resend alerts if needed.
                 </div>
               </div>
             )}
@@ -700,7 +731,7 @@ const AccidentPredictions = () => {
         {error && (
           <div style={styles.error}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <span style={{ fontSize: '20px' }}>⚠️</span>
+              <span style={{ fontSize: '20px' }}>[!]</span>
               <strong>Error:</strong> {error}
             </div>
           </div>
@@ -711,7 +742,7 @@ const AccidentPredictions = () => {
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <span style={{ fontSize: '20px' }}>
-                  {emailResult.success ? '✅' : '❌'}
+                  {emailResult.success ? '[OK]' : '[ERROR]'}
                 </span>
                 <div>
                   <strong>Email Alert:</strong> {emailResult.message}
@@ -741,13 +772,13 @@ const AccidentPredictions = () => {
         {results && (
           <div style={styles.results}>
             <h2 style={{ ...styles.sectionTitle, fontSize: '2.2rem', textAlign: 'center', marginBottom: '30px' }}>
-              📊 Analysis Results
+              Analysis Results
             </h2>
             
             {/* Summary Cards */}
             <div style={styles.summary}>
               <h3 style={{ ...styles.sectionTitle, fontSize: '1.6rem', marginBottom: '25px', textAlign: 'center' }}>
-                📈 Risk Analysis Summary
+                Risk Analysis Summary
               </h3>
               <div style={styles.summaryGrid}>
                 <div style={styles.summaryItem}>
@@ -777,7 +808,7 @@ const AccidentPredictions = () => {
             {results.results && results.results.length > 0 && (
               <div>
                 <h3 style={{ ...styles.sectionTitle, fontSize: '1.8rem', marginBottom: '25px' }}>
-                  🎯 Detected Risk Areas
+                  Detected Risk Areas
                 </h3>
                 {results.results.map((item, index) => {
                   const riskScore = parseFloat(item.riskScore);
@@ -811,7 +842,7 @@ const AccidentPredictions = () => {
                       </div>
                       
                       <div>
-                        <strong style={{ color: '#374151', fontSize: '16px' }}>🚨 Safety Issues Detected:</strong>
+                        <strong style={{ color: '#374151', fontSize: '16px' }}>Safety Issues Detected:</strong>
                         <ul style={styles.riskList}>
                           {item.reasons?.map((reason, idx) => (
                             <li key={idx} style={styles.riskListItem}>
@@ -824,7 +855,7 @@ const AccidentPredictions = () => {
                       
                       {item.confidence && (
                         <div style={styles.confidence}>
-                          <span>📊</span>
+                          <span>[CHART]</span>
                           <strong>Confidence Level:</strong> 
                           <span style={{ 
                             color: parseFloat(item.confidence) >= 0.8 ? '#10b981' : 

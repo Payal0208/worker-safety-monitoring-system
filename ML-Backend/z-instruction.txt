@@ -5,6 +5,7 @@ first training instance: construction-PPE dataset
 
 SH17 dataset
 (face mask, shoes)
+https://github.com/ahmadmughees/SH17dataset
 
 PPE-Dataset by Siabar: https://universe.roboflow.com/siabar/ppe-dataset-for-workplace-safety/dataset/2https://universe.roboflow.com/siabar/ppe-dataset-for-workplace-safety/dataset/2
 (1613 instances)

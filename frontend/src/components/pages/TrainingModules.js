@@ -131,14 +131,14 @@ const LocalVideoPlayer = ({ videoUrl, onProgress }) => {
 };
 
 // Icon components (since we can't import lucide-react)
-const GraduationCap = () => <span className="icon">🎓</span>;
+const GraduationCap = () => <span className="icon">[GRAD]</span>;
 const PlayIcon = () => <span className="icon">▶</span>;
 const ClockIcon = () => <span className="icon">⏱</span>;
 const CheckCircle = () => <span className="icon">✓</span>;
-const StarIcon = () => <span className="icon">⭐</span>;
+const StarIcon = () => <span className="icon">[STAR]</span>;
 const UsersIcon = () => <span className="icon">👥</span>;
-const BookOpen = () => <span className="icon">📖</span>;
-const AwardIcon = () => <span className="icon">🏆</span>;
+const BookOpen = () => <span className="icon">[BOOK]</span>;
+const AwardIcon = () => <span className="icon">[AWARD]</span>;
 const TrendingUp = () => <span className="icon">📈</span>;
 const CalendarIcon = () => <span className="icon">📅</span>;
 
