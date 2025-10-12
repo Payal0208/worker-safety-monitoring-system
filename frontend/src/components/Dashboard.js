@@ -17,34 +17,34 @@ const Dashboard = () => {
     {
       title: "Safety Bot",
       description: "Get instant safety assistance and guidance with our AI-powered chatbot",
-      icon: "[BOT]",
+      icon: "🤖",
       path: "/safety-bot"
     },
     {
       title: "AI Training Modules",
       description: "Interactive safety training powered by AI with real-time feedback",
-      icon: "[BOOK]",
+      icon: "📚",
       path: "/training"
     },
     {
       title: "PPE Kit Detection",
       description: "Real-time personal protective equipment monitoring with high accuracy",
-      icon: "[HELMET]",
+      icon: "⛑️",
       path: "/ppe-detection"
     },
     {
       title: "Accident Zone Predictions",
       description: "AI-powered hazard area identification and risk assessment",
-      icon: "[!]",
+      icon: "⚠️",
       path: "/accident-predictions"
     }
   ];
 
   const quickActions = [
-    { label: "Generate Safety Report", icon: "[CHART]", action: () => alert("Report generated!") },
+    { label: "Generate Safety Report", icon: "📊", action: () => alert("Report generated!") },
     { label: "Schedule Safety Audit", icon: "📅", action: () => alert("Audit scheduled!") },
-    { label: "Emergency Protocol", icon: "[ALERT]", action: () => alert("Protocol activated!") },
-    { label: "Team Safety Score", icon: "[STAR]", action: () => alert("Scores displayed!") }
+    { label: "Emergency Protocol", icon: "🚨", action: () => alert("Protocol activated!") },
+    { label: "Team Safety Score", icon: "⭐", action: () => alert("Scores displayed!") }
   ];
 
   const styles = {
@@ -91,7 +91,7 @@ const Dashboard = () => {
       <header style={styles.dashboardHeader}>
         <Container>
           <Badge bg="light" text="dark" style={{ fontSize: '0.9rem', padding: '0.5rem 1rem', marginBottom: '1rem' }}>
-            Live Monitoring Active • {currentTime.toLocaleTimeString()}
+            ⏰ Live Monitoring Active • {currentTime.toLocaleTimeString()}
           </Badge>
           <h1 style={{ fontWeight: '800', marginBottom: '1rem', fontSize: '3rem', textShadow: '2px 2px 4px rgba(0,0,0,0.3)' }}>
             AI-Powered Worker Safety Monitoring System
@@ -102,7 +102,7 @@ const Dashboard = () => {
           <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
             <Badge bg="success" style={{ fontSize: '1rem', padding: '0.5rem 1rem' }}>🟢 All Systems Operational</Badge>
             <Badge bg="info" style={{ fontSize: '1rem', padding: '0.5rem 1rem' }}>👥 Workers Protected</Badge>
-            <Badge bg="warning" style={{ fontSize: '1rem', padding: '0.5rem 1rem' }}>0 Incidents Today</Badge>
+            <Badge bg="warning" style={{ fontSize: '1rem', padding: '0.5rem 1rem' }}>⏱️ 0 Incidents Today</Badge>
           </div>
         </Container>
       </header>
@@ -184,7 +184,7 @@ const Dashboard = () => {
             <Card style={{ border: 'none', boxShadow: '0 6px 15px rgba(0, 0, 0, 0.1)', borderRadius: '15px' }}>
               <Card.Body>
                 <Card.Title style={{ fontWeight: '700', marginBottom: '1.5rem', color: '#2c3e50' }}>
-                  Recent Safety Alerts & Notifications
+                  🚨 Recent Safety Alerts & Notifications
                 </Card.Title>
                 <div style={{ maxHeight: '300px', overflowY: 'auto' }}>
                   <div 
