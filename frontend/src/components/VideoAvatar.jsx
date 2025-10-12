@@ -1,20 +1,49 @@
 import { useEffect, useRef } from 'react';
 
-export default function VideoAvatar({ isSpeaking }) {
+export default function VideoAvatar({ isSpeaking, currentLanguage = "en" }) {
   const videoRef = useRef(null);
   
-  // Video file paths
+  // Define language groups
+  const languageGroups = {
+    group1: ["en", "hi", "te", "kn"],  // Hindi, English, Telugu, Kannada
+    group2: ["ta", "bn", "mr"]         // Tamil, Bengali, Marathi
+  };
+
+  // Video file paths for different language groups
   const videoStates = {
-    idle: "/avatars/idle.mp4",           // No lip-sync
-    speaking: "/avatars/speaking.mp4",   // With lip-sync
+    group1: {
+      idle: "/avatars/idle.mp4",           // Default avatar for group 1
+      speaking: "/avatars/speaking.mp4",   // Default speaking avatar for group 1
+    },
+    group2: {
+      idle: "/avatars/idle1.mp4",          // Different avatar for group 2
+      speaking: "/avatars/speaking1.mp4",  // Different speaking avatar for group 2
+    }
+  };
+
+  // Determine which group the current language belongs to
+  const getLanguageGroup = (language) => {
+    if (languageGroups.group1.includes(language)) {
+      return "group1";
+    } else if (languageGroups.group2.includes(language)) {
+      return "group2";
+    } else {
+      return "group1"; // Default fallback
+    }
+  };
+
+  // Get the appropriate video sources for current language
+  const getVideoSources = () => {
+    const group = getLanguageGroup(currentLanguage);
+    return videoStates[group];
   };
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
-    // Determine which video to play
-    const newVideoSource = isSpeaking ? videoStates.speaking : videoStates.idle;
+    const videoSources = getVideoSources();
+    const newVideoSource = isSpeaking ? videoSources.speaking : videoSources.idle;
 
     // Only change video if source is different
     if (!video.src || !video.src.includes(newVideoSource)) {
@@ -30,6 +59,12 @@ export default function VideoAvatar({ isSpeaking }) {
 
       const handleError = (e) => {
         console.error('Video loading error:', newVideoSource, e);
+        // Fallback to group1 videos if group2 videos are not found
+        if (getLanguageGroup(currentLanguage) === "group2") {
+          console.log('Trying fallback to group1 videos...');
+          video.src = isSpeaking ? videoStates.group1.speaking : videoStates.group1.idle;
+          video.load();
+        }
       };
 
       // Add event listeners
@@ -48,7 +83,7 @@ export default function VideoAvatar({ isSpeaking }) {
       // Same video source, just ensure it's playing
       video.play().catch(console.log);
     }
-  }, [isSpeaking]);
+  }, [isSpeaking, currentLanguage]);
 
   return (
     <div className="video-avatar-container">
@@ -59,24 +94,11 @@ export default function VideoAvatar({ isSpeaking }) {
           loop
           muted
           playsInline
-          className={`human-avatar-video ${isSpeaking ? 'speaking' : 'idle'}`}
+          className="human-avatar-video"
           preload="auto"
         >
           Your browser does not support the video tag.
         </video>
-        
-        <div className="avatar-state-overlay">
-          <div className={`state-indicator ${isSpeaking ? 'speaking' : 'idle'}`}>
-            {isSpeaking ? "🗣️ Speaking..." : "✅ Ready"}
-          </div>
-        </div>
-      </div>
-      
-      <div className="avatar-status">
-        <h3>Safety Assistant</h3>
-        <div className="video-info">
-          {isSpeaking ? "🎭 Explaining safety procedures" : "😊 Ready to help"}
-        </div>
       </div>
     </div>
   );
