@@ -32,8 +32,8 @@ const AccidentPredictions = () => {
     if (!emailEnabled) return { success: false, message: 'Email alerts disabled' };
 
     try {
-      const alertLevel = Math.max(...accidentAreas.map(a => parseFloat(a.riskScore))) >= 70 
-        ? 'danger' 
+      const alertLevel = Math.max(...accidentAreas.map(a => parseFloat(a.riskScore || a.accident_risk_score || 0))) >= 70
+        ? 'danger'
         : 'warning';
 
       const emailData = {
@@ -45,28 +45,42 @@ const AccidentPredictions = () => {
         threshold
       };
 
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 60000); // 60s timeout
+
       const response = await fetch('http://localhost:5001/api/send-accident-alert', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(emailData)
+        body: JSON.stringify(emailData),
+        signal: controller.signal,
+        mode: 'cors'
       });
+      clearTimeout(timeout);
 
-      const result = await response.json();
-      
-      if (result.success) {
-        return { 
-          success: true, 
-          message: `Email alert sent successfully to ${emailRecipient}` 
-        };
-      } else {
-        throw new Error(result.error || 'Failed to send email');
+      if (!response.ok) {
+        const text = await response.text().catch(() => 'No response body');
+        return { success: false, message: `Email endpoint error: ${response.status} ${response.statusText} - ${text}` };
       }
+
+      const result = await response.json().catch(() => ({}));
+
+      if (result.success) {
+        return {
+          success: true,
+          message: `Email alert sent successfully to ${emailRecipient}`
+        };
+      }
+
+      return { success: false, message: result.error || result.message || 'Unknown error sending email' };
     } catch (error) {
-      return { 
-        success: false, 
-        message: `Failed to send email: ${error.message}` 
+      if (error.name === 'AbortError') {
+        return { success: false, message: 'Email request timed out after 60 seconds' };
+      }
+      return {
+        success: false,
+        message: `Failed to send email: ${error.message}`
       };
     }
   };
@@ -148,10 +162,33 @@ const AccidentPredictions = () => {
     formData.append('threshold', threshold);
 
     try {
+      // Quick health-check to give clearer error messages if backend is down or unreachable
+      try {
+        const healthResp = await fetch('http://localhost:5001/health', { method: 'GET', mode: 'cors' });
+        if (!healthResp.ok) {
+          throw new Error(`Backend health check failed: ${healthResp.status} ${healthResp.statusText}`);
+        }
+      } catch (healthErr) {
+        throw new Error(`Cannot reach backend at http://localhost:5001 - ${healthErr.message}`);
+      }
+
+      // Use AbortController to timeout long requests
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 120000); // 120s timeout for analysis
+
       const response = await fetch('http://localhost:5001/api/analyze-accident-risk', {
         method: 'POST',
-        body: formData
+        body: formData,
+        signal: controller.signal,
+        mode: 'cors'
       });
+      clearTimeout(timeout);
+
+      // If server responded but with error status, try to show body
+      if (!response.ok) {
+        const text = await response.text().catch(() => 'No response body');
+        throw new Error(`Server returned ${response.status} ${response.statusText}: ${text}`);
+      }
 
       const data = await response.json();
 
@@ -190,10 +227,15 @@ const AccidentPredictions = () => {
           setEmailResult(emailResponse);
         }
       } else {
-        showError('Error: ' + (data.error || 'Unknown error'));
+        showError('Error: ' + (data.error || 'Unknown error from analysis endpoint'));
       }
     } catch (error) {
-      showError('Error: ' + error.message);
+      // Differentiate AbortError (timeout) and network errors
+      if (error.name === 'AbortError') {
+        showError('Error: Request timed out. The server may be busy or taking too long to respond.');
+      } else {
+        showError('[!] Error:\n' + error.message);
+      }
     } finally {
       hideLoading();
     }

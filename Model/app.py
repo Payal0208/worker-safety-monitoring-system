@@ -446,7 +446,10 @@ app.config['MAX_CONTENT_LENGTH'] = 500 * 1024 * 1024  # 500MB max file size
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 # Load the trained model and class names
-app.config['MODEL'] = YOLO("new-models/best.pt")
+# Load model lazily to avoid startup crashes (model may be large or missing during development).
+# Set path here and keep MODEL None until first use by the processing code.
+app.config['MODEL'] = None
+app.config['MODEL_PATH'] = os.getenv('MODEL_PATH', 'new-models/best.pt')
 app.config['CLASS_NAMES'] = [
     'Person',           # ID 0
     'Head',             # ID 1

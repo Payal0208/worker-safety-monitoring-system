@@ -5,6 +5,9 @@ import base64
 import os
 from werkzeug.utils import secure_filename
 from utils.class_mapper import convert_ids_to_names
+from ultralytics import YOLO
+import threading
+from flask import current_app
 
 def analyze_images_route(app):
     @app.route('/api/analyze-images', methods=['POST'])
@@ -67,10 +70,27 @@ def analyze_images_route(app):
         })
 
 def process_single_image(frame, model, class_names):
-    """Process a single image and return detection results"""
+    """Process a single image and return detection results.
+
+    If `model` is None, attempt to lazily load the model from current_app.config['MODEL_PATH'].
+    Returns a dict with frame (base64), missing_ppe, detected_classes and image_name.
+    """
+    # Ensure model is available (lazy load)
+    if model is None:
+        try:
+            model_path = current_app.config.get('MODEL_PATH')
+            if not model_path or not os.path.exists(model_path):
+                raise FileNotFoundError(f"Model file not found: {model_path}")
+            # Load model and store on app config to reuse
+            loaded_model = YOLO(model_path)
+            current_app.config['MODEL'] = loaded_model
+            model = loaded_model
+        except Exception as e:
+            raise RuntimeError(f"Failed to load model for image processing: {e}")
+
     # Convert frame to RGB
     frame_rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-    
+
     # Run prediction
     results = model(frame_rgb)[0]
     
