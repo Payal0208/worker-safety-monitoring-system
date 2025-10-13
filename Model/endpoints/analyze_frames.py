@@ -72,9 +72,11 @@
 
 from flask import request, jsonify
 import os
+import traceback
 from werkzeug.utils import secure_filename
 from utils.video_processor import process_video
 from utils.class_mapper import convert_ids_to_names
+from ultralytics import YOLO
 import time
 
 def analyze_frames_route(app):
@@ -94,15 +96,39 @@ def analyze_frames_route(app):
             file.save(filepath)
 
             try:
+                # Initialize or get model
+                model = app.config.get('MODEL')
+                if model is None:
+                    try:
+                        # Get absolute path to model file
+                        model_path = app.config.get('MODEL_PATH', 'new-models/best.pt')
+                        abs_model_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), model_path)
+                        
+                        if not os.path.exists(abs_model_path):
+                            return jsonify({'error': f'Model file not found at {abs_model_path}'}), 503
+                            
+                        model = YOLO(abs_model_path)
+                        app.config['MODEL'] = model
+                        print(f"Successfully loaded model from {abs_model_path}")
+                    except Exception as e:
+                        error_details = traceback.format_exc()
+                        print(f"Error loading model: {error_details}")
+                        return jsonify({
+                            'error': f'Failed to initialize model: {str(e)}',
+                            'details': error_details if app.debug else 'Enable debug mode for more details'
+                        }), 503
+
+                # Get class names, ensure it's not None
+                class_names = app.config.get('CLASS_NAMES', [])
+                if not class_names:
+                    return jsonify({'error': 'Class names not configured'}), 503
+
                 # Process video frames (numeric class IDs)
-                # Pass configured class names through to the video processor.
-                # Some internals expect a list of class names; passing None can
-                # cause a TypeError ('NoneType' object is not subscriptable).
                 frames_data, all_missing_ppe, all_detected = process_video(
                     filepath,
                     frame_interval_seconds=2,
-                    model=app.config['MODEL'],
-                    class_names=app.config.get('CLASS_NAMES')
+                    model=model,
+                    class_names=class_names
                 )
 
                 # Get class names mapping
@@ -138,8 +164,14 @@ def analyze_frames_route(app):
                 })
 
             except Exception as e:
+                import traceback
+                error_details = traceback.format_exc()
+                print(f"Error processing video: {error_details}")
                 attempt_cleanup(filepath)
-                return jsonify({'error': f'Processing failed: {str(e)}'}), 500
+                return jsonify({
+                    'error': f'Processing failed: {str(e)}',
+                    'details': error_details if app.debug else 'Enable debug mode for more details'
+                }), 500
 
         return jsonify({'error': 'Invalid file type'}), 400
 

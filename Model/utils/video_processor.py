@@ -82,8 +82,16 @@ def process_video(video_path, frame_interval_seconds=2, model=None, class_names=
             # Convert frame to RGB
             frame_rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
             
-            # Run prediction
-            results = model(frame_rgb)[0]
+            # Run prediction with error handling
+            try:
+                results = model(frame_rgb)[0]
+            except Exception as e:
+                print(f"Error during prediction: {str(e)}")
+                # Return empty results to continue processing
+                results = type('EmptyResults', (), {'boxes': []})
+                results.boxes = type('EmptyBoxes', (), {'cls': [], 'conf': []})
+                results.boxes.cls = []
+                results.boxes.conf = []
             
             # Get detected classes - store both IDs and names
             detected_class_ids = set()
